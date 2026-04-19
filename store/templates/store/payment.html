@@ -1,0 +1,140 @@
+{% extends 'store/base.html' %}
+
+{% block container %}
+<style>
+    .payment-container {
+        background: #f8f9fa;
+        min-height: 80vh;
+        padding: 50px 0;
+    }
+    .payment-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: white;
+    }
+    .payment-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+    .payment-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: white;
+        margin: 0 auto 15px;
+    }
+    .rocket { background: #ff6b6b; }
+    .bkash { background: #e91e63; }
+    .paytm { background: #00bcd4; }
+    .gpay { background: #4caf50; }
+    .card { background: #9c27b0; }
+    .btn-custom {
+        background: #667eea;
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: bold;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    .btn-custom:hover {
+        background: #5a6fd8;
+        transform: scale(1.05);
+    }
+    .btn-secondary-custom {
+        background: #f093fb;
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: bold;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    .btn-secondary-custom:hover {
+        background: #e083eb;
+        transform: scale(1.05);
+    }
+</style>
+
+<div class="payment-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="text-center mb-5">
+                    <h2 class="display-4 font-weight-bold text-primary"><i class="fa fa-credit-card"></i> Payment Options</h2>
+                    <p class="lead text-muted">Choose your preferred payment method and complete the details during checkout.</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card payment-card text-center p-4">
+                            <div class="payment-icon rocket">
+                                <i class="fa fa-rocket"></i>
+                            </div>
+                            <h5 class="card-title">Rocket</h5>
+                            <p class="card-text text-muted">Mobile banking for quick transfers.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card payment-card text-center p-4">
+                            <div class="payment-icon bkash">
+                                <i class="fa fa-mobile"></i>
+                            </div>
+                            <h5 class="card-title">Bkash</h5>
+                            <p class="card-text text-muted">Digital wallet for easy payments.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card payment-card text-center p-4">
+                            <div class="payment-icon paytm">
+                                <i class="fa fa-money"></i>
+                            </div>
+                            <h5 class="card-title">Paytm</h5>
+                            <p class="card-text text-muted">Online payment platform.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card payment-card text-center p-4">
+                            <div class="payment-icon gpay">
+                                <i class="fa fa-google"></i>
+                            </div>
+                            <h5 class="card-title">Google Pay (GPay)</h5>
+                            <p class="card-text text-muted">Seamless mobile payments.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card payment-card text-center p-4">
+                            <div class="payment-icon card">
+                                <i class="fa fa-credit-card"></i>
+                            </div>
+                            <h5 class="card-title">Credit Card</h5>
+                            <p class="card-text text-muted">Secure card payments.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card payment-card text-center p-4">
+                            <div class="payment-icon" style="background: linear-gradient(135deg, #ff9800, #ff5722);">
+                                <i class="fa fa-info"></i>
+                            </div>
+                            <h5 class="card-title">More Options</h5>
+                            <p class="card-text text-muted">Additional methods available at checkout.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <p class="text-muted mb-4">After selecting a method, proceed to checkout and fill in the payment details (account number, card info, or transaction ID).</p>
+                    <a href="{% url 'cart:cart_details' %}" class="btn btn-secondary-custom mr-3">Back to Cart</a>
+                    <a href="{% url 'order:order_create' %}" class="btn btn-custom">Proceed to Checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

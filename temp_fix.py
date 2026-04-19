@@ -1,0 +1,11 @@
+from pathlib import Path
+path = Path('order/templates/order/details.html')
+text = path.read_text(encoding='utf-8')
+text = text.replace('                        <td class="cart_quantity">{{ item.book.price }} </td>', '                        <td class="cart_quantity">{{ item.book.price }}</td>')
+text = text.replace('                        <td class="cart_quantity">{{ item.quantity }}</td>', '                        <td class="cart_quantity">{{ item.quantity }}</td>')
+text = text.replace('                        <td>{{ item.book.price|subtotal:item.quantity }} </td>', '                        <td>{{ item.book.price|subtotal:item.quantity }}</td>')
+text = text.replace('                        <li class="list-group-item d-flex justify-content-between align-items-center">Subtotal<span>{{ o_summary.payable }}</span></li>', '                        <li class="list-group-item d-flex justify-content-between align-items-center">Subtotal<span>{{ o_summary.payable }}</span></li>')
+text = text.replace('                        <li class="list-group-item d-flex justify-content-between align-items-center">Shipping<span>100</span></li>', '                        <li class="list-group-item d-flex justify-content-between align-items-center">Shipping<span>100</span></li>')
+text = text.replace('                        <li class="list-group-item d-flex justify-content-between align-items-center">Payable Total<span>{{ o_summary.payable|add:100 }} </span></li>', '                        <li class="list-group-item d-flex justify-content-between align-items-center">Payable Total<span>{{ o_summary.payable|add:100 }}</span></li>')
+path.write_text(text, encoding='utf-8')
+print('done')
